@@ -1,12 +1,17 @@
 # Supabase ücretsiz planda 7 gün hareketsiz kalan projeleri duraklatıyor.
 # Bu iş akışı her gün veritabanına küçük bir sorgu atarak sayacı sıfırlar.
+#
+# Buradaki anahtar "anon / publishable" anahtardır — zaten sitenin JavaScript
+# dosyasında herkese açıktır, gizli bir değer değildir. Verileri koruyan şey
+# bu anahtarın gizliliği değil, veritabanındaki RLS kurallarıdır.
+# Bu yüzden GitHub secret kurmaya gerek yok; istersen yine de
+# SUPABASE_URL / SUPABASE_ANON_KEY secret'ı tanımlarsan onlar öncelikli olur.
 name: Supabase uyanık tut
 
 on:
   schedule:
-    # Her gün 07:10 UTC (Türkiye saatiyle 10:10)
-    - cron: "10 7 * * *"
-  workflow_dispatch: # Elle de çalıştırılabilsin
+    - cron: "10 7 * * *"   # her gün 07:10 UTC (TR saatiyle 10:10)
+  workflow_dispatch:
 
 jobs:
   ping:
@@ -15,28 +20,36 @@ jobs:
     steps:
       - name: Veritabanına sorgu at
         env:
-          URL: ${{ secrets.SUPABASE_URL }}
-          KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          VARSAYILAN_URL: "https://jzayqvlaogitolrquodi.supabase.co"
+          VARSAYILAN_KEY: "sb_publishable_gcu6Z7a34fTrIGB-MrOveQ_x7QxSUgB"
+          GIZLI_URL: ${{ secrets.SUPABASE_URL }}
+          GIZLI_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          if [ -z "$URL" ] || [ -z "$KEY" ]; then
-            echo "::error::SUPABASE_URL veya SUPABASE_ANON_KEY gizli anahtarı tanımlı değil."
-            exit 1
-          fi
+          URL="${GIZLI_URL:-$VARSAYILAN_URL}"
+          KEY="${GIZLI_KEY:-$VARSAYILAN_KEY}"
+          URL="${URL%/}"
 
-          # PostgREST üzerinden gerçek bir veritabanı sorgusu.
-          # RLS yüzünden boş dizi döner ama sorgu Postgres'e ulaşır —
-          # hareketlilik sayacını sıfırlayan da budur.
-          kod=$(curl -s -m 30 -o /tmp/yanit.txt -w "%{http_code}" \
-            "${URL%/}/rest/v1/categories?select=id&limit=1" \
-            -H "apikey: $KEY" \
-            -H "Authorization: Bearer $KEY")
+          echo "Hedef: $URL"
 
-          echo "HTTP $kod"
-          echo "Yanıt: $(head -c 200 /tmp/yanit.txt)"
+          kod=$(curl -s -m 30 -o yanit.txt -w "%{http_code}"             "$URL/rest/v1/categories?select=id&limit=1"             -H "apikey: $KEY"             -H "Authorization: Bearer $KEY")
 
-          if [ "$kod" != "200" ]; then
-            echo "::error::Supabase yanıt vermedi (HTTP $kod). Proje duraklatılmış olabilir."
-            exit 1
-          fi
+          echo "HTTP kodu: $kod"
+          echo "Yanıt: $(head -c 200 yanit.txt)"
 
-          echo "Proje ayakta, sayaç sıfırlandı."
+          case "$kod" in
+            200)
+              echo "✓ Proje ayakta, hareketlilik sayacı sıfırlandı."
+              ;;
+            000)
+              echo "::error::Supabase'e hiç bağlanılamadı. Proje büyük ihtimalle duraklatılmış — panelden Resume etmen gerekiyor."
+              exit 1
+              ;;
+            401|403)
+              echo "::error::Anahtar reddedildi (HTTP $kod). Anon anahtar yenilenmiş olabilir; iş akışındaki değeri güncelle."
+              exit 1
+              ;;
+            *)
+              echo "::error::Beklenmeyen yanıt (HTTP $kod)."
+              exit 1
+              ;;
+          esac
