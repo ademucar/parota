@@ -546,7 +546,7 @@ const Login = () => {
               <p className="mt-2.5 text-[10px] uppercase tracking-[0.3em] text-indigo-400">Ödeme Takibi</p>
             </div>
           </div>
-          <h1 className="text-[26px] font-semibold uppercase leading-tight text-slate-200 tracking-[0.02em]">Finansını Planla,<br /><span className="text-indigo-400">Rahatla.</span></h1>
+          <h1 className="text-[26px] font-semibold uppercase leading-tight text-slate-200 tracking-[0.02em]">Finans,<br /><span className="text-indigo-400">Rahatla.</span></h1>
           <p className="mt-3.5 text-[13px] text-slate-400 max-w-xs leading-relaxed">Gelir ve giderlerini takip et, geleceğini güvenle yönet.</p>
           <div className="mt-8 flex justify-center"><AuthIllustration /></div>
         </div>
