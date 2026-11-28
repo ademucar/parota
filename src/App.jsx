@@ -1898,7 +1898,7 @@ export default function App() {
         <tbody>${rows}</tbody>
         <tfoot><tr><td colspan="4">TOPLAM</td><td class="r">${esc(money(toplam))}</td><td></td></tr></tfoot>
       </table>
-      <footer>Parota · Finansını Planla, Rahatla</footer>
+      <footer>Parota · ı0uhyg8, Rahatla</footer>
       <script>
         // Mobilde otomatik yazdırma çoğu tarayıcıda engelleniyor; orada butonla açtırıyoruz.
         if (!matchMedia('(max-width: 820px)').matches) window.addEventListener('load', () => setTimeout(() => window.print(), 250));
