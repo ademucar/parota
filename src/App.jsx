@@ -546,7 +546,7 @@ const Login = () => {
               <p className="mt-2.5 text-[10px] uppercase tracking-[0.3em] text-indigo-400">Ödeme Takibi</p>
             </div>
           </div>
-          <h1 className="text-[26px] font-semibold uppercase leading-tight text-slate-200 tracking-[0.02em]">hfdhdhd,<br /><span className="text-indigo-400">Rahatla.</span></h1>
+          <h1 className="text-[26px] font-semibold uppercase leading-tight text-slate-200 tracking-[0.02em]">Finansını Planla,<br /><span className="text-indigo-400">Rahatla.</span></h1>
           <p className="mt-3.5 text-[13px] text-slate-400 max-w-xs leading-relaxed">Gelir ve giderlerini takip et, geleceğini güvenle yönet.</p>
           <div className="mt-8 flex justify-center"><AuthIllustration /></div>
         </div>
@@ -570,7 +570,7 @@ const Login = () => {
           </div>
           <h2 className="text-center text-lg sm:text-xl font-semibold uppercase tracking-[0.06em] text-slate-200">{baslik}</h2>
           <p className="mt-2 text-center text-sm text-slate-400">
-            {isReset ? 'E-posta adresini gir, sıfırlama bağlantısı gönderelim.' : 'hfdhdhd, Rahatla.'}
+            {isReset ? 'E-posta adresini gir, sıfırlama bağlantısı gönderelim.' : 'Finansını Planla, Rahatla.'}
           </p>
 
           <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
@@ -1898,7 +1898,7 @@ export default function App() {
         <tbody>${rows}</tbody>
         <tfoot><tr><td colspan="4">TOPLAM</td><td class="r">${esc(money(toplam))}</td><td></td></tr></tfoot>
       </table>
-      <footer>Parota · ı0uhyg8, Rahatla</footer>
+      <footer>Parota · Finansını Planla, Rahatla</footer>
       <script>
         // Mobilde otomatik yazdırma çoğu tarayıcıda engelleniyor; orada butonla açtırıyoruz.
         if (!matchMedia('(max-width: 820px)').matches) window.addEventListener('load', () => setTimeout(() => window.print(), 250));
